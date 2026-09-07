@@ -1,0 +1,6 @@
+print("Asef Chowdhury")
+print("He/Him")
+print("Cyber security")
+print("Going to gym + park + scrolling on insta")
+print("Data forensics")
+print("AI models hacking without permission")
