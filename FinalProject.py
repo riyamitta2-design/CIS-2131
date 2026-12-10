@@ -11,7 +11,7 @@ class Card:
     def value(self):
         if self.number == "J" or self.number=="K" or self.number=="Q":
             return 10
-        elif self.number=="A":
+        elif self.number =="A":
             return 11
         else:
             return int(self.number)
