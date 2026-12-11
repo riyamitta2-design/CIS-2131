@@ -30,3 +30,10 @@ class Shoe:
             for num in numbers:
                 for s in suits:
                     self.cards.add(Card(num, s))
+#Got the shuffle function from here - https://pythonguides.com/shuffle-a-list-in-python/
+        random.shuffle(self.cards)
+    def draw(self):
+        if len(self.cards)<100:
+            self.makeShoe()
+        card = self.cards[0]
+        self.cards.remove(0)
