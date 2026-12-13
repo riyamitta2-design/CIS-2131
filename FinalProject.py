@@ -23,7 +23,7 @@ class Shoe:
     def makeShoe(self):
         numbers = ["J","K","Q","A"]
         for n in range (2,11):
-            numbers.add(n)
+            numbers.append(n)
 
         suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
         for i in range(6):
@@ -37,3 +37,30 @@ class Shoe:
             self.makeShoe()
         card = self.cards[0]
         self.cards.remove(0)
+        return card
+class Hand:
+    def __init__(self):
+        self.cards = []
+    def add(self, card):
+        self.cards.append(card)
+    def total(self):
+        total = 0
+        aces = 0
+        for c in self.cards():
+            if c.number=="A":
+                aces+=1
+            else:
+                total+=c.number
+        while total<=21:
+            total+=11
+            aces-=1
+        while aces>0:
+            total+=1
+            aces-=1
+    def bust(self):
+        return self.total>21
+    def show_hand(self):
+        for c in self.cards[]:
+            print(c)
+        print(total)
+#Keep working on this function
