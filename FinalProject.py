@@ -22,7 +22,7 @@ class Shoe:
         self.makeShoe()
     def makeShoe(self):
         numbers = ["J","K","Q","A"]
-        for n in range (2,11):
+        for n in range(2,11):
             numbers.append(n)
 
         suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
@@ -60,7 +60,19 @@ class Hand:
     def bust(self):
         return self.total>21
     def show_hand(self):
-        for c in self.cards[]:
-            print(c)
-        print(total)
-#Keep working on this function
+        for c in self.cards:
+            print(f"{c.number} of {c.suit}")
+        print(f"Total :  {self.total}")
+
+class Main:
+    def __init__(self):
+        self.shoe = Shoe()
+        self.winnings = 0
+
+    def dealStartingHand(self):
+        player = Hand()
+        dealer = Hand()
+        for i in range(2):
+            player.add(self.shoe.draw())
+            dealer.add(self.shoe.draw)
+        return player, dealer
