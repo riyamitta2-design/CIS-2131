@@ -1,5 +1,7 @@
 
 import random
+import copy # Got the deepcopy function from here: https://docs.python.org/3/library/copy.html
+import pprint # Got the pretty printer function from here: https://pythonguides.com/python-pretty-print-dictionary/
 
 
 # Class to create card objects with their suits and ranks and assigning them their corresponding values
@@ -186,6 +188,69 @@ class Main:
                     f"Thank you for playing! Your total winnings are ${self.winnings}"
                 )
                 break
+
+    def simulateRound(self, player, dealer):
+        num = random.randint(1,2)
+        choice = 0
+        if num==1:
+            choice = "hit"
+        else:
+            choice = "stand"
+        choice = random.choice(["hit", "stand"])
+        first_choice = choice
+
+        while choice == "hit" and player.total() < 21:
+            player.add(self.shoe.draw())
+            if player.total() >= 21:
+                break
+            choice = random.choice(["hit", "stand"])
+
+        if not player.bust():
+            self.dealersTurn(dealer)
+
+        return self.winner(player, dealer), first_choice
+
+    def simulationPlay(self):
+        results = {}
+        for player_total in range(4, 22):
+            results[player_total] = {}
+
+            for dealer_card in range(2, 12):
+                results[player_total][dealer_card] = {"hit_hands": 0, "hit_wins": 0, "hit_losses": 0, "hit_draws": 0, "stand_hands": 0, "stand_wins": 0, "stand_losses": 0, "stand_draws": 0}
+
+        for i in range(100000):
+            player, dealer = self.dealStartingHand()
+            player_total = player.total()
+            dealer_card = dealer.cards[0].value()
+            result, first_choice = self.simulateRound(player, dealer)
+            entry = results[player_total][dealer_card]
+            entry[first_choice + "_hands"] += 1
+            if result == "You won!":
+                entry[first_choice + "_wins"] += 1
+
+            elif result == "You lost.":
+                entry[first_choice + "_losses"] += 1
+
+            else:
+                entry[first_choice + "_draws"] += 1
+
+        win_rates = {}
+
+        for player_total in results:
+            win_rates[player_total] = {}
+            for dealer_card in results[player_total]:
+                data = results[player_total][dealer_card]
+                if data["hit_hands"] > 0:
+                    hit_rate = (data["hit_wins"] / data["hit_hands"]) * 100
+                else:
+                    hit_rate = "No hits"
+
+                if data["stand_hands"] > 0:
+                    stand_rate = (data["stand_wins"] / data["stand_hands"]) * 100
+                else:
+                    stand_rate = "No stands"
+                win_rates[player_total][dealer_card] = {"hit_win_rate": round(hit_rate, 2), "stand_win_rate": round(stand_rate, 2)}
+        pprint.pprint(win_rates, indent=4)
 game = Main()
-game.manualPlay()
+game.simulationPlay()
 
