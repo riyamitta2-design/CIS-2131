@@ -1,4 +1,3 @@
-
 import random
 import copy # Got the deepcopy function from here: https://docs.python.org/3/library/copy.html
 import pprint # Got the pretty printer function from here: https://pythonguides.com/python-pretty-print-dictionary/
@@ -21,7 +20,7 @@ class Card:
         else:
             return int(self.number)
 
-
+#Class to create shoes
 class Shoe:
     def __init__(self):
         self.cards = []
@@ -52,13 +51,10 @@ class Shoe:
         card = self.cards.pop(0)
         return card
 
-
+#Class for hand objects(lists of cards)
 class Hand:
     def __init__(self):
         self.cards = []
-
-    def add(self, card):
-        self.cards.append(card)
 
     def total(self):
         total = 0
@@ -97,14 +93,14 @@ class Main:
         dealer = Hand()
 
         for i in range(2):
-            player.add(self.shoe.draw())
-            dealer.add(self.shoe.draw())
+            player.cards.append(self.shoe.draw())
+            dealer.cards.append(self.shoe.draw())
 
         return player, dealer
 
     def dealersTurn(self, dealer):
         while dealer.total() <= 16:
-            dealer.add(self.shoe.draw())
+            dealer.cards.append(self.shoe.draw())
 
     def winner(self, player, dealer):
         if player.bust():
@@ -149,7 +145,7 @@ class Main:
                     return
 
                 elif choice == "hit":
-                    player.add(self.shoe.draw())
+                    player.cards.append(self.shoe.draw())
                     print("Your hand:")
                     player.show_hand()
 
@@ -190,17 +186,11 @@ class Main:
                 break
 
     def simulateRound(self, player, dealer):
-        num = random.randint(1,2)
-        choice = 0
-        if num==1:
-            choice = "hit"
-        else:
-            choice = "stand"
-        choice = random.choice(["hit", "stand"])
+        choice = random.choice(["hit", "stand"]) #Got the random choice function from here: https://www.geeksforgeeks.org/python/python-select-random-value-from-a-list/
         first_choice = choice
 
         while choice == "hit" and player.total() < 21:
-            player.add(self.shoe.draw())
+            player.cards.append(self.shoe.draw())
             if player.total() >= 21:
                 break
             choice = random.choice(["hit", "stand"])
@@ -225,6 +215,7 @@ class Main:
             result, first_choice = self.simulateRound(player, dealer)
             entry = results[player_total][dealer_card]
             entry[first_choice + "_hands"] += 1
+
             if result == "You won!":
                 entry[first_choice + "_wins"] += 1
 
@@ -241,16 +232,26 @@ class Main:
             for dealer_card in results[player_total]:
                 data = results[player_total][dealer_card]
                 if data["hit_hands"] > 0:
-                    hit_rate = (data["hit_wins"] / data["hit_hands"]) * 100
+                    hit_rate = round((data["hit_wins"] / data["hit_hands"]) * 100, 2)
                 else:
                     hit_rate = "No hits"
 
                 if data["stand_hands"] > 0:
-                    stand_rate = (data["stand_wins"] / data["stand_hands"]) * 100
+                    stand_rate = round((data["stand_wins"] / data["stand_hands"]) * 100, 2)
                 else:
                     stand_rate = "No stands"
-                win_rates[player_total][dealer_card] = {"hit_win_rate": round(hit_rate, 2), "stand_win_rate": round(stand_rate, 2)}
-        pprint.pprint(win_rates, indent=4)
-game = Main()
-game.simulationPlay()
 
+                win_rates[player_total][dealer_card] = {"hit_win_rate": hit_rate, "stand_win_rate": stand_rate}
+
+        pprint.pprint(win_rates, indent=4)
+
+
+game = Main()
+
+choice = input("Would you like to play manually or run a simulation? manual/simulation")
+
+if choice.lower() == "manual":
+    game.manualPlay()
+
+elif choice.lower() == "simulation":
+    game.simulationPlay()
